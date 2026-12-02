@@ -121,6 +121,9 @@ section { padding-block: 5rem 0; }
 .pillar h3::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--accent); margin-right: .6rem; }
 .pillar p { font-size: .94rem; }
 
+.quote { margin: 0; padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; box-shadow: var(--shadow); display: grid; gap: 1rem; max-width: 52rem; }
+.quote p { color: var(--muted); font-size: 1.05rem; }
+.quote .big { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.25; color: var(--fg); }
 /* stack */
 .stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
 .layer { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 1.3rem; box-shadow: var(--shadow); min-width: 0; transition: transform .25s; }
@@ -230,6 +233,7 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
     <a class="mark" href="#top" aria-label="Ravi Kumar Singh, top of page"><i>RS</i><span>Ravi Kumar Singh</span></a>
     <nav aria-label="Sections"><ul id="links">
       <li><a class="l" href="#about">About</a></li>
+      <li><a class="l" href="#proud">Highlights</a></li>
       <li><a class="l" href="#stack">Stack</a></li>
       <li><a class="l" href="#experience">Experience</a></li>
       <li><a class="l" href="#work">Work</a></li>
@@ -274,9 +278,9 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
 <main class="wrap">
   <div class="stats rv">
     <div class="stat"><b data-count="15" data-suffix="+">15+</b><span>years across MES, OT/IT, historians and SAP</span></div>
-    <div class="stat"><b>Pharma &amp; water</b><span>Regulated and critical-infrastructure clients</span></div>
-    <div class="stat"><b>India → Australia</b><span>Delivery experience in both markets</span></div>
-    <div class="stat"><b>Hands-on lead</b><span>From requirements to validation and support</span></div>
+    <div class="stat"><b>36 hours</b><span>to rebuild a crashed production Aspen IP21 historian, with no data lost</span></div>
+    <div class="stat"><b>12-person team</b><span>led across China, Japan and South Korea</span></div>
+    <div class="stat"><b>8-member team</b><span>led for Aspen IP21 and LIMS on a Corteva MES programme</span></div>
   </div>
 
   <section id="about">
@@ -284,7 +288,7 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
     <div class="about">
       <div class="rv">
         <p>I'm a senior technology professional with <b>15+ years</b> in manufacturing systems. My work sits where operations technology meets IT: <b>data historians</b> (Aspen InfoPlus.21, OSI PI), <b>MES</b>, electronic batch records, <b>LIMS</b> and <b>SAP</b> integration.</p>
-        <p>I started in pharma software at Caliber, implementing applications in clients' environments and owning projects from requirements to validation. I went on to delivery management roles at TCS, Accenture and Jio in India, then moved to Australia and joined <b>Deloitte Australia</b> in September 2025 as an advisor to manufacturers and utilities.</p>
+        <p>I started in pharma software at Caliber, owning projects from requirements to validation. At <b>TCS</b> I supported AspenTech historians and integrated SAP, LIMS and SCADA/DCS systems for a chemical manufacturer. At <b>Accenture</b> I led international delivery through the Dow–DuPont separation, then an MES team for Corteva. At <b>Jio Platforms</b> I led a historian upgrade for Reliance Industries and built industrial data pipelines. I then joined <b>Deloitte</b>, moving to Deloitte Australia in September 2025 to advise manufacturers and utilities.</p>
         <p>My advisory work centres on helping clients compare options, choose the right platform and make the integrations behind it work. I'm based in Adelaide and happy to travel for work.</p>
       </div>
       <div class="pillars">
@@ -296,13 +300,22 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
     </div>
   </section>
 
+  <section id="proud">
+    <div class="sh rv"><span class="tag">Highlights</span><h2>What I'm proudest of.</h2></div>
+    <blockquote class="quote rv">
+      <p class="big">I take ownership of complex technology challenges and deliver outcomes that make a real difference to business operations.</p>
+      <p>I have worked on critical manufacturing systems where reliability and downtime directly affect production. One achievement stands out: rebuilding a crashed production Aspen IP21 historian server within 36 hours, without losing any data.</p>
+      <p>I'm also proud of leading international delivery during the Dow–DuPont separation, coordinating a 12-person team across China, Japan and South Korea. Beyond individual projects, I take pride in building teams, improving system reliability and earning the trust of clients and stakeholders.</p>
+    </blockquote>
+  </section>
+
   <section id="stack">
     <div class="sh rv"><span class="tag">The data stack</span><h2>From machine to ERP.</h2><p>Plants produce data at every layer. I design how it moves and where it can be trusted.</p></div>
     <div class="stack">
-      <div class="layer rv"><span class="k">Layer 1</span><h3>SCADA &amp; control</h3><ul><li>Solution selection for a water utility</li><li>OT/IT integration across networks</li></ul></div>
-      <div class="layer rv" style="--d:1"><span class="k">Layer 2</span><h3>Data historians</h3><ul><li>Aspen InfoPlus.21 and OSI PI</li><li>Recent time-based historian certificate</li></ul></div>
-      <div class="layer rv" style="--d:2"><span class="k">Layer 3</span><h3>MES, eBR, LIMS</h3><ul><li>Pharma manufacturing execution</li><li>Electronic batch records and lab systems</li></ul></div>
-      <div class="layer rv" style="--d:3"><span class="k">Layer 4</span><h3>SAP</h3><ul><li>Production Planning</li><li>Integration with MES so plans meet actuals</li></ul></div>
+      <div class="layer rv"><span class="k">Layer 1</span><h3>SCADA &amp; control</h3><ul><li>SAP, LIMS and plant-level SCADA/DCS integration</li><li>SCADA selection for a water utility</li></ul></div>
+      <div class="layer rv" style="--d:1"><span class="k">Layer 2</span><h3>Data historians</h3><ul><li>Aspen InfoPlus.21 upgrades, migrations and support</li><li>Production server rebuilt in 36 hours, no data lost</li></ul></div>
+      <div class="layer rv" style="--d:2"><span class="k">Layer 3</span><h3>MES, eBR, LIMS</h3><ul><li>Led an 8-member MES team at Corteva</li><li>Pharma MES and batch-record experience</li></ul></div>
+      <div class="layer rv" style="--d:3"><span class="k">Layer 4</span><h3>SAP</h3><ul><li>SAP integrated with LIMS and plant systems</li><li>Production Planning and MES uplift advice</li></ul></div>
     </div>
   </section>
 
@@ -310,28 +323,48 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
     <div class="sh rv"><span class="tag">Experience</span><h2>Career path.</h2></div>
     <ol class="tl">
       <li class="job rv">
-        <span class="when">From September 2025 · Adelaide</span>
-        <h3>Senior technology professional</h3><p class="org">Deloitte Australia</p>
+        <span class="when">2023 – 2026</span>
+        <h3>Consulting and management</h3><p class="org">Deloitte · Deloitte Australia from September 2025</p>
         <ul>
           <li><b>MES and SAP uplift:</b> advised an Australian pharma and life sciences manufacturer on modernising its MES suite and SAP environment.</li>
           <li><b>SCADA selection:</b> recommended the SCADA solution for a major water utility's implementation.</li>
-          <li><b>ICT architecture:</b> shaped the architecture for a client running a mix of cloud and on-prem applications, including firewall and port requests between networks.</li>
-          <li><b>Client-facing advisory:</b> competitive research and solution recommendations.</li>
+          <li><b>ICT architecture:</b> shaped the architecture for a client running cloud and on-prem applications, including firewall and port requests between networks.</li>
+          <li><b>Client-facing advisory:</b> competitive research, solution recommendations and enterprise application management in international and Australian environments.</li>
         </ul>
         <div class="tags"><span>MES</span><span>SAP PP</span><span>SCADA</span><span>ICT architecture</span><span>Azure</span></div>
       </li>
       <li class="job rv">
-        <span class="when">India</span>
-        <h3>Delivery management</h3><p class="org">Jio · Accenture · TCS</p>
+        <span class="when">2022 – 2023</span>
+        <h3>Technology and data integration</h3><p class="org">Jio Platforms</p>
         <ul>
-          <li>Led delivery on MES and OT/IT integration programmes.</li>
-          <li>Worked with data historians (Aspen InfoPlus.21, OSI PI), LIMS and electronic batch records.</li>
-          <li>Delivered SAP integration with plant systems.</li>
+          <li>Led the successful Aspen InfoPlus.21 historian upgrade for Reliance Industries.</li>
+          <li>Contributed to AWS-based industrial data pipelines and built Python connectors for manufacturing data.</li>
+          <li>Worked with ODBC, SOAP and REST integrations for manufacturing analytics and data enablement, including AI and LLM use cases.</li>
         </ul>
-        <div class="tags"><span>Delivery management</span><span>OT/IT</span><span>Historians</span><span>LIMS</span><span>eBR</span><span>SAP integration</span></div>
+        <div class="tags"><span>Aspen IP21</span><span>AWS</span><span>Python</span><span>REST · SOAP · ODBC</span></div>
       </li>
       <li class="job rv">
-        <span class="when">February 2012 onwards</span>
+        <span class="when">2018 – 2022</span>
+        <h3>Technology delivery · APAC Aspen merge and spin programme</h3><p class="org">Accenture</p>
+        <ul>
+          <li>Played a key leadership role in the Dow–DuPont merger and separation, coordinating manufacturing technology transitions and site cutovers across China, Japan and South Korea.</li>
+          <li>Led a <b>12-person team</b> through requirements, technical activities, implementation and hypercare.</li>
+          <li>Then led an <b>8-member Corteva MES team</b> responsible for Aspen IP21 and LIMS upgrades, migrations, application changes and server lifecycle work.</li>
+        </ul>
+        <div class="tags"><span>Programme leadership</span><span>Aspen IP21</span><span>LIMS</span><span>Site cutovers</span><span>Hypercare</span></div>
+      </li>
+      <li class="job rv">
+        <span class="when">2015 – 2018</span>
+        <h3>Enterprise application support · AspenTech</h3><p class="org">Tata Consultancy Services (TCS)</p>
+        <ul>
+          <li>Supported Aspen InfoPlus.21 historian solutions for a major chemical manufacturing client.</li>
+          <li>Worked on integration between SAP, LIMS and plant-level SCADA/DCS systems.</li>
+          <li>Supported Unit Performance and Metrixon applications, built silent installation packages, did SQL-based troubleshooting and led a support team.</li>
+        </ul>
+        <div class="tags"><span>Aspen IP21</span><span>SAP</span><span>LIMS</span><span>SCADA / DCS</span><span>SQL</span></div>
+      </li>
+      <li class="job rv">
+        <span class="when">February 2012 · early career</span>
         <h3>Product implementation</h3><p class="org">Caliber (pharmaceutical software)</p>
         <ul>
           <li>Implemented applications in pharma clients' environments.</li>
@@ -350,14 +383,20 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
   <section id="work">
     <div class="sh rv"><span class="tag">Selected work</span><h2>Advice that shaped systems.</h2></div>
     <div class="cards">
+      <article class="work rv"><div><span class="k">Accenture</span><h3>Dow–DuPont separation</h3></div>
+        <dl><div><dt>Client</dt><dd>Dow–DuPont merger and separation programme, APAC</dd></div><div><dt>My role</dt><dd>Key leadership role coordinating manufacturing technology transitions and site cutovers across China, Japan and South Korea. Led a 12-person team.</dd></div><div><dt>Skills</dt><dd>Programme leadership · Aspen · cutover · hypercare</dd></div></dl></article>
+      <article class="work rv" style="--d:1"><div><span class="k">Accenture</span><h3>Corteva MES operations</h3></div>
+        <dl><div><dt>Client</dt><dd>Corteva</dd></div><div><dt>My role</dt><dd>Led an 8-member team on Aspen IP21 and LIMS upgrades, migrations, application changes and server lifecycle.</dd></div><div><dt>Skills</dt><dd>Aspen IP21 · LIMS · team leadership</dd></div></dl></article>
+      <article class="work rv" style="--d:2"><div><span class="k">Jio Platforms</span><h3>Historian upgrade and data pipelines</h3></div>
+        <dl><div><dt>Client</dt><dd>Reliance Industries</dd></div><div><dt>My role</dt><dd>Led the Aspen InfoPlus.21 upgrade. Contributed to AWS industrial data pipelines and built Python connectors using ODBC, SOAP and REST.</dd></div><div><dt>Skills</dt><dd>Aspen IP21 · AWS · Python · integration</dd></div></dl></article>
       <article class="work rv"><div><span class="k">Life sciences</span><h3>MES and SAP uplift</h3></div>
         <dl><div><dt>Client</dt><dd>Australian pharma and life sciences manufacturer</dd></div><div><dt>My role</dt><dd>Advised on uplifting the MES suite and SAP environment.</dd></div><div><dt>Skills</dt><dd>MES · SAP PP · pharma processes</dd></div></dl></article>
       <article class="work rv" style="--d:1"><div><span class="k">Water utility</span><h3>SCADA selection</h3></div>
         <dl><div><dt>Client</dt><dd>A major water utility</dd></div><div><dt>My role</dt><dd>Advised on which SCADA solution to select for their implementation.</dd></div><div><dt>Skills</dt><dd>SCADA · competitive research · recommendations</dd></div></dl></article>
       <article class="work rv" style="--d:2"><div><span class="k">Architecture</span><h3>Cloud and on-prem ICT</h3></div>
-        <dl><div><dt>Client</dt><dd>An organisation with a mix of cloud and on-prem applications</dd></div><div><dt>My role</dt><dd>Shaped the ICT architecture and raised the firewall and port requests connecting networks.</dd></div><div><dt>Skills</dt><dd>ICT architecture · Azure · network integration</dd></div></dl></article>
+        <dl><div><dt>Client</dt><dd>An organisation with cloud and on-prem applications</dd></div><div><dt>My role</dt><dd>Shaped the ICT architecture and raised the firewall and port requests connecting networks.</dd></div><div><dt>Skills</dt><dd>ICT architecture · Azure · network integration</dd></div></dl></article>
     </div>
-    <p class="note rv">Client names are withheld for confidentiality.</p>
+    <p class="note rv">Some client names are withheld for confidentiality.</p>
   </section>
 
   <section id="approach">
@@ -378,10 +417,10 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
   <section id="skills">
     <div class="sh rv"><span class="tag">Skills</span><h2>The toolbox.</h2></div>
     <div class="skills">
-      <div class="sk rv"><h3>Industrial</h3><div class="tags"><span>Aspen InfoPlus.21</span><span>OSI PI</span><span>SCADA</span><span>MES</span><span>eBR</span><span>LIMS</span><span>OT/IT integration</span></div></div>
+      <div class="sk rv"><h3>Industrial</h3><div class="tags"><span>Aspen InfoPlus.21</span><span>OSI PI</span><span>SCADA / DCS</span><span>MES</span><span>eBR</span><span>LIMS</span><span>OT/IT integration</span></div></div>
       <div class="sk rv" style="--d:1"><h3>Enterprise</h3><div class="tags"><span>SAP Production Planning</span><span>SAP integration</span><span>ICT architecture</span><span>Azure Fundamentals</span></div></div>
-      <div class="sk rv" style="--d:2"><h3>Build &amp; automate</h3><div class="tags"><span>SQL queries</span><span>Stored procedures</span><span>Scripting</span><span>Agentic AI</span></div></div>
-      <div class="sk rv" style="--d:3"><h3>Delivery</h3><div class="tags"><span>Delivery management</span><span>Client requirements</span><span>Demos and training</span><span>Competitive research</span><span>Validation</span></div></div>
+      <div class="sk rv" style="--d:2"><h3>Build &amp; automate</h3><div class="tags"><span>SQL queries</span><span>Stored procedures</span><span>Python</span><span>AWS data pipelines</span><span>REST · SOAP · ODBC</span><span>Scripting</span><span>Agentic AI</span></div></div>
+      <div class="sk rv" style="--d:3"><h3>Delivery</h3><div class="tags"><span>Delivery management</span><span>Team leadership</span><span>Site cutovers</span><span>Client requirements</span><span>Demos and training</span><span>Competitive research</span><span>Validation</span></div></div>
     </div>
     <div class="two" style="margin-top:1.3rem">
       <div class="cred rv"><span class="k">Education</span><h3>B.Tech</h3><p>BBDNIIT, Lucknow<br>2007 – 2011</p></div>
