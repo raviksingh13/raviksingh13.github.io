@@ -142,6 +142,8 @@ section { padding-block: 0 4.5rem; }
 .roles span { font-family: var(--mono); font-size: .8rem; padding: .35rem .7rem; border: 1px solid currentColor; border-radius: 4px; }
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1.75rem; font-size: .95rem; }
 .meta b { display: block; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; opacity: .75; font-weight: 400; }
+.btn { display: inline-block; margin-top: 1.75rem; padding: .7rem 1.2rem; border-radius: 6px; background: var(--accent-ink); color: var(--accent); font-family: var(--mono); font-size: .85rem; font-weight: 500; text-decoration: none; }
+.btn:hover { text-decoration: underline; }
 footer { padding-block: 2rem 3rem; color: var(--muted); font-family: var(--mono); font-size: .78rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
 @media (max-width: 860px) {
@@ -282,10 +284,11 @@ footer { padding-block: 2rem 3rem; color: var(--muted); font-family: var(--mono)
         <div><b>Travel</b>Fine for work</div>
         <div><b>Languages</b>English, Hindi</div>
       </div>
+      <a class="btn" href="https://www.linkedin.com/in/raviksingh13/" target="_blank" rel="noopener">Connect on LinkedIn →</a>
     </div>
   </section>
 
-  <footer><span>Ravi Kumar Singh</span><span>Adelaide, SA</span></footer>
+  <footer><span>Ravi Kumar Singh</span><span><a href="https://www.linkedin.com/in/raviksingh13/" target="_blank" rel="noopener">LinkedIn</a> · Adelaide, SA</span></footer>
 </main>
 </body>
 </html>
