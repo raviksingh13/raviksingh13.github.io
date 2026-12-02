@@ -84,6 +84,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trend-h .live { display: inline-flex; align-items: center; gap: .45rem; }
 .trend-h .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); animation: pulse 1.6s infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
+.trend-h a.more { color: var(--accent); text-decoration: none; }
+.trend-h a.more:hover { text-decoration: underline; }
 .trend svg { width: 100%; height: auto; display: block; }
 .trend .gl { stroke: var(--line); stroke-width: 1; }
 .trend .ln { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s ease forwards; }
@@ -239,6 +241,7 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
       <li><a class="l" href="#work">Work</a></li>
       <li><a class="l" href="#approach">Approach</a></li>
       <li><a class="l" href="#skills">Skills</a></li>
+      <li><a class="l" href="trends.html">Trends</a></li>
       <li><a class="l" href="#open">Contact</a></li>
     </ul></nav>
     <button class="tbtn" id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
@@ -261,9 +264,9 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
       </div>
       <div class="chips rv" style="--d:5"><span class="chip">Aspen InfoPlus.21</span><span class="chip">OSI PI</span><span class="chip">MES · eBR · LIMS</span><span class="chip">SAP integration</span><span class="chip">SCADA</span><span class="chip">SQL</span></div>
     </div>
-    <div class="trend rv" style="--d:3" role="img" aria-label="Illustrative historian trend chart with two process signals and a setpoint">
-      <div class="trend-h"><span class="live">Illustrative trend</span><span>last 8 h</span></div>
-      <svg viewBox="0 0 400 200" aria-hidden="true">
+    <div class="trend rv" style="--d:3">
+      <div class="trend-h"><span class="live">Illustrative trend</span><a class="more" href="trends.html">Live weather trends →</a></div>
+      <svg viewBox="0 0 400 200" role="img" aria-label="Illustrative historian trend chart with two process signals and a setpoint">
         <line class="gl" x1="0" y1="20" x2="400" y2="20"/><line class="gl" x1="0" y1="70" x2="400" y2="70"/><line class="gl" x1="0" y1="120" x2="400" y2="120"/><line class="gl" x1="0" y1="170" x2="400" y2="170"/>
         <polyline class="ln c" pathLength="1" points="0,98 40,95 80,100 120,94 160,99 200,96 240,100 280,95 320,98 360,96 400,97"/>
         <polyline class="ln b" pathLength="1" points="0,165 40,160 80,154 120,156 160,142 200,146 240,132 280,120 320,126 360,108 400,112"/>
