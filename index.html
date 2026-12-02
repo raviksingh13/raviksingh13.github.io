@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ravi Kumar Singh: industrial data, MES, SCADA and SAP consultant based in Adelaide.">
+<title>Ravi Kumar Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single scrolling page, sticky section nav, historian-trend hero, plant-to-ERP flow, timeline, work cards, open-to-roles close. */
+:root {
+  --bg: #eef1ef;
+  --surface: #ffffff;
+  --fg: #14201f;
+  --muted: #55645f;
+  --line: #cfd8d4;
+  --accent: #0b6e6b;
+  --accent-ink: #ffffff;
+  --signal: #c2570c;
+  --soft: #dfe8e4;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1716; --surface: #152422; --fg: #e6efec; --muted: #9bb0a9; --line: #29403c;
+    --accent: #4fc3bd; --accent-ink: #0e1716; --signal: #f0924a; --soft: #1b302d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1716; --surface: #152422; --fg: #e6efec; --muted: #9bb0a9; --line: #29403c;
+  --accent: #4fc3bd; --accent-ink: #0e1716; --signal: #f0924a; --soft: #1b302d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+.mark { font-family: var(--display); font-weight: 800; letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
+.nav ul { display: flex; gap: 1.1rem; list-style: none; margin: 0; padding: 0; overflow-x: auto; min-width: 0; }
+.nav a.l { font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.nav a.l:hover { color: var(--accent); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; padding-block: 4rem 3.5rem; }
+.eyebrow { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; }
+.hero h1 span { color: var(--accent); }
+.lead { margin-top: 1.25rem; font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.chip { font-family: var(--mono); font-size: .78rem; padding: .3rem .65rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.trend { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1rem .75rem; min-width: 0; }
+.trend-h { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; font-family: var(--mono); font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
+.trend svg { width: 100%; height: auto; display: block; }
+.trend text { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+.grid-l { stroke: var(--line); stroke-width: 1; }
+.t1 { stroke: var(--accent); fill: none; stroke-width: 2; }
+.t2 { stroke: var(--signal); fill: none; stroke-width: 2; }
+.t3 { stroke: var(--muted); fill: none; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: .35rem; }
+.legend i { display: inline-block; width: .9rem; height: 3px; margin-right: .35rem; vertical-align: middle; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 4.5rem; }
+.fact { background: var(--surface); padding: 1.1rem 1.25rem; min-width: 0; }
+.fact b { display: block; font-family: var(--display); font-size: 1.7rem; font-weight: 800; }
+.fact span { color: var(--muted); font-size: .92rem; }
+
+/* sections */
+section { padding-block: 0 4.5rem; }
+.sh { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.sh h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; }
+.sh .tag { font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.intro { max-width: 40rem; color: var(--muted); margin-bottom: 1.75rem; }
+
+/* flow */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
+.node { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; min-width: 0; }
+.node:not(:last-child)::after { content: "→"; position: absolute; right: -1.35rem; top: 50%; transform: translateY(-50%); font-family: var(--mono); color: var(--accent); }
+.node .k { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.node h3 { font-size: 1.15rem; margin: .35rem 0 .5rem; }
+.node p { font-size: .92rem; color: var(--muted); }
+
+/* timeline */
+.tl { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.tl li { position: relative; padding: 0 0 2rem 1.75rem; }
+.tl li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.tl li.now::before { background: var(--accent); }
+.tl .when { font-family: var(--mono); font-size: .78rem; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+.tl h3 { font-size: 1.3rem; margin: .2rem 0 .4rem; }
+.tl p { color: var(--muted); max-width: 42rem; }
+
+/* work */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.card .k { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--signal); }
+.card h3 { font-size: 1.25rem; }
+.card p { color: var(--muted); font-size: .96rem; }
+.note { margin-top: 1.25rem; font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem 2rem; }
+.skills h3 { font-size: 1rem; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .6rem; }
+.skills ul { list-style: none; margin: 0; padding: 0; }
+.skills li { padding: .3rem 0; border-bottom: 1px solid var(--line); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.two > div { min-width: 0; }
+.two h3 { font-size: 1.2rem; margin-bottom: .75rem; }
+.two li, .two p { color: var(--muted); }
+.two ul { margin: 0; padding-left: 1.1rem; }
+
+/* open to roles */
+.open { background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: clamp(1.5rem, 4vw, 3rem); }
+.open h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; max-width: 22ch; }
+.open p { margin-top: 1rem; max-width: 40rem; opacity: .92; }
+.roles { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.roles span { font-family: var(--mono); font-size: .8rem; padding: .35rem .7rem; border: 1px solid currentColor; border-radius: 4px; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1.75rem; font-size: .95rem; }
+.meta b { display: block; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; opacity: .75; font-weight: 400; }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-family: var(--mono); font-size: .78rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-block: 2.5rem; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .node:nth-child(2)::after { display: none; }
+  .two { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .flow { grid-template-columns: 1fr; gap: 1.8rem; }
+  .node::after { display: none; }
+  .node:not(:last-child)::after { display: block; content: "↓"; right: auto; left: 1.1rem; top: auto; bottom: -1.5rem; transform: none; }
+  .nav ul { gap: .8rem; }
+  .mark { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">RKS</a>
+    <nav aria-label="Sections"><ul>
+      <li><a class="l" href="#what">What I do</a></li>
+      <li><a class="l" href="#experience">Experience</a></li>
+      <li><a class="l" href="#work">Work</a></li>
+      <li><a class="l" href="#skills">Skills</a></li>
+      <li><a class="l" href="#open">Open to</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Industrial data · MES · OT/IT integration</p>
+      <h1>Ravi Kumar <span>Singh</span></h1>
+      <p class="lead">I connect the plant floor to the business: historians, SCADA, MES and SAP, delivered end to end for manufacturers and utilities. 15+ years, now based in Adelaide.</p>
+      <div class="chips">
+        <span class="chip">Aspen InfoPlus.21</span><span class="chip">OSI PI</span><span class="chip">MES / eBR / LIMS</span><span class="chip">SAP PP</span><span class="chip">SCADA</span>
+      </div>
+    </div>
+    <div class="trend" role="img" aria-label="Illustrative historian trend chart with three process signals over time">
+      <div class="trend-h"><span>Illustrative trend</span><span>last 8 h</span></div>
+      <svg viewBox="0 0 400 200" aria-hidden="true">
+        <line class="grid-l" x1="30" y1="20" x2="390" y2="20"/><line class="grid-l" x1="30" y1="70" x2="390" y2="70"/>
+        <line class="grid-l" x1="30" y1="120" x2="390" y2="120"/><line class="grid-l" x1="30" y1="170" x2="390" y2="170"/>
+        <text x="0" y="24">100</text><text x="0" y="74">75</text><text x="0" y="124">50</text><text x="0" y="174">25</text>
+        <polyline class="t3" points="30,95 70,92 110,98 150,90 190,96 230,93 270,97 310,91 350,95 390,94"/>
+        <polyline class="t1" points="30,140 60,128 90,132 120,100 150,86 180,92 210,70 240,76 270,52 300,60 330,44 360,50 390,38"/>
+        <polyline class="t2" points="30,160 60,156 90,150 120,152 150,138 180,142 210,130 240,118 270,124 300,108 330,112 360,98 390,102"/>
+        <circle cx="390" cy="38" r="4" fill="var(--accent)"/><circle cx="390" cy="102" r="4" fill="var(--signal)"/>
+        <text x="30" y="192">00:00</text><text x="190" y="192">04:00</text><text x="350" y="192">08:00</text>
+      </svg>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Flow</span><span><i style="background:var(--signal)"></i>Temp</span><span><i style="background:var(--muted)"></i>Setpoint</span></div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>15+ years</b><span>MES, historians, OT/IT and SAP integration</span></div>
+    <div class="fact"><b>Pharma · Water</b><span>Regulated and critical-infrastructure clients</span></div>
+    <div class="fact"><b>India → Australia</b><span>Delivery across both markets</span></div>
+    <div class="fact"><b>Hands-on lead</b><span>From requirements to validation and support</span></div>
+  </div>
+
+  <section id="what">
+    <div class="sh"><h2>Data from machine to ERP.</h2><span class="tag">What I do</span></div>
+    <p class="intro">Plants generate data at every layer. I design how it moves, who owns it and how it is trusted, so operations, quality and finance work from the same numbers.</p>
+    <div class="flow">
+      <div class="node"><span class="k">Layer 1</span><h3>SCADA &amp; control</h3><p>Selecting and integrating supervisory systems for process and utility sites.</p></div>
+      <div class="node"><span class="k">Layer 2</span><h3>Data historians</h3><p>Aspen InfoPlus.21 and OSI PI: tag design, time-based data and reporting.</p></div>
+      <div class="node"><span class="k">Layer 3</span><h3>MES, eBR, LIMS</h3><p>Electronic batch records and shop-floor execution in regulated plants.</p></div>
+      <div class="node"><span class="k">Layer 4</span><h3>SAP</h3><p>Production Planning and integration so plans and actuals meet.</p></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sh"><h2>Experience.</h2><span class="tag">Career path</span></div>
+    <ol class="tl">
+      <li class="now">
+        <span class="when">2025 · Deloitte Australia</span>
+        <h3>Senior technology professional</h3>
+        <p>Advised manufacturers and a water utility on MES, SCADA and SAP choices, plus ICT architecture across cloud and on-prem systems.</p>
+      </li>
+      <li>
+        <span class="when">Before Australia · India</span>
+        <h3>Delivery management at Jio, Accenture and TCS</h3>
+        <p>Led delivery on MES, OT/IT integration, historian and LIMS programmes, with SAP integration and client-facing ownership of scope, plans and release.</p>
+      </li>
+      <li>
+        <span class="when">2012 onwards · Caliber</span>
+        <h3>Pharma software implementation</h3>
+        <p>Worked end to end on product projects in pharma clients' environments: requirements, demos, user training, design, hand-off to development, unit testing, production go-live, support and validation.</p>
+      </li>
+      <li>
+        <span class="when">2012 · Internship</span>
+        <h3>Five to six months before Caliber</h3>
+        <p>First industry experience, ahead of joining Caliber in February 2012.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="work">
+    <div class="sh"><h2>Selected work.</h2><span class="tag">Client names withheld</span></div>
+    <div class="cards">
+      <article class="card"><span class="k">Life sciences</span><h3>MES and SAP uplift</h3><p>Advised an Australian pharma manufacturer on modernising its MES suite and SAP environment, linking shop-floor execution with planning.</p></article>
+      <article class="card"><span class="k">Water utility</span><h3>SCADA selection</h3><p>Compared options and recommended the SCADA solution for a major utility's implementation, with the evidence a steering group needs.</p></article>
+      <article class="card"><span class="k">Architecture</span><h3>Cloud and on-prem ICT</h3><p>Shaped the ICT architecture for a client running both, including the network and firewall requests that connect the sites.</p></article>
+    </div>
+    <p class="note">Details are kept general to respect client confidentiality.</p>
+  </section>
+
+  <section id="skills">
+    <div class="sh"><h2>Skills.</h2><span class="tag">Toolbox</span></div>
+    <div class="skills">
+      <div><h3>Industrial</h3><ul><li>Data historians: Aspen InfoPlus.21, OSI PI</li><li>SCADA</li><li>MES, eBR, LIMS</li><li>OT/IT integration</li></ul></div>
+      <div><h3>Enterprise</h3><ul><li>SAP Production Planning</li><li>SAP integration</li><li>ICT architecture</li><li>Azure Fundamentals</li></ul></div>
+      <div><h3>Build &amp; automate</h3><ul><li>SQL queries and stored procedures</li><li>Scripting</li><li>Agentic AI for repetitive work</li></ul></div>
+      <div><h3>Delivery</h3><ul><li>Client requirements and demos</li><li>Competitive research and recommendations</li><li>Validation and support</li></ul></div>
+    </div>
+    <div class="two" style="margin-top:3rem">
+      <div><h3>Education</h3><p>B.Tech, BBDNIIT, Lucknow<br>2007 – 2011</p></div>
+      <div><h3>Certifications and languages</h3><ul><li>Microsoft Azure Fundamentals</li><li>Time-based historian certificate (recent)</li><li>English and Hindi</li></ul></div>
+    </div>
+  </section>
+
+  <section id="open">
+    <div class="open">
+      <p class="eyebrow" style="color:inherit;opacity:.8;margin:0 0 .75rem">Open to opportunities</p>
+      <h2>Looking for my next delivery role in Adelaide.</h2>
+      <p>I bring industrial data, MES and SAP knowledge to teams that need someone who can run delivery and still get hands-on. Open to travel for work.</p>
+      <div class="roles">
+        <span>Delivery lead</span><span>Senior consultant</span><span>MES / historian specialist</span><span>OT/IT integration</span><span>Data &amp; analytics</span>
+      </div>
+      <div class="meta">
+        <div><b>Based in</b>Adelaide, South Australia</div>
+        <div><b>Travel</b>Fine for work</div>
+        <div><b>Languages</b>English, Hindi</div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>Ravi Kumar Singh</span><span>Adelaide, SA</span></footer>
+</main>
+</body>
+</html>
