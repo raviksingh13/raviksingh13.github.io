@@ -78,6 +78,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--accent); }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
 .chip { font-family: var(--mono); font-size: .76rem; padding: .3rem .65rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.avatar { display: block; width: 132px; height: 132px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; border: 3px solid var(--accent); background: #fff; box-shadow: var(--shadow); margin-bottom: 1.4rem; }
 .trend { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.1rem .9rem; box-shadow: var(--shadow); min-width: 0; }
 .trend-h { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; font-family: var(--mono); font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
 .trend-h .live { display: inline-flex; align-items: center; gap: .45rem; }
@@ -244,6 +245,7 @@ footer { padding-block: 2.5rem 3rem; color: var(--muted); font-family: var(--mon
 <div class="hero-bg full" id="top">
   <div class="wrap hero">
     <div>
+      <img class="avatar rv" src="photo.webp" alt="Portrait of Ravi Kumar Singh" width="132" height="132">
       <p class="eyebrow rv">Adelaide, South Australia</p>
       <h1 class="rv" style="--d:1">Ravi Kumar <span>Singh</span></h1>
       <p class="role rv" style="--d:2">Industrial data, MES and SAP consultant</p>
